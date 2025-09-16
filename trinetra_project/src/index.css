@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-900;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.cyber-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Dark theme - Cyber Matrix Animation */
+.dark .cyber-background {
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, rgba(147, 51, 234, 0.05) 100%);
+}
+
+.dark .cyber-background::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, transparent 98%, rgba(6, 182, 212, 0.3) 100%),
+    linear-gradient(0deg, transparent 98%, rgba(6, 182, 212, 0.3) 100%);
+  background-size: 50px 50px;
+  animation: cyber-grid 20s linear infinite;
+}
+
+.dark .cyber-background::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 70%, rgba(6, 182, 212, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 70% 30%, rgba(147, 51, 234, 0.1) 0%, transparent 40%);
+  animation: cyber-pulse 8s ease-in-out infinite;
+}
+
+/* Light theme - Elegant Geometric Animation */
+.light .cyber-background {
+  background: 
+    linear-gradient(135deg, #f0f9ff 0%, #faf5ff 25%, #fdf2f8 50%, #fff7ed 75%, #f0fdf4 100%),
+    radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(147, 51, 234, 0.08) 0%, transparent 50%);
+}
+
+.light .cyber-background::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.1) 0%, transparent 30%),
+    radial-gradient(circle at 75% 75%, rgba(147, 51, 234, 0.1) 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 40%);
+  animation: light-float 25s ease-in-out infinite;
+}
+
+.light .cyber-background::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(45deg, rgba(59, 130, 246, 0.03) 0%, transparent 50%, rgba(147, 51, 234, 0.03) 100%),
+    radial-gradient(ellipse at 30% 70%, rgba(236, 72, 153, 0.05) 0%, transparent 60%);
+  animation: light-shimmer 15s ease-in-out infinite;
+}
+
+/* Dark theme animations */
+@keyframes cyber-grid {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(-50px) translateY(-50px);
+  }
+}
+
+@keyframes cyber-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* Light theme animations */
+@keyframes light-float {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translateX(20px) translateY(-15px) scale(1.05);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translateX(-15px) translateY(20px) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+@keyframes light-shimmer {
+  0%, 100% {
+    opacity: 0.4;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: rotate(180deg) scale(1.1);
+  }
+}
+
+/* Cyber card styling */
+.cyber-card {
+  @apply bg-gray-800/80 border border-cyan-500/30;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .cyber-card {
+  @apply bg-gray-800/80 border-cyan-500/30;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+.light .cyber-card {
+  @apply bg-white/90 border-blue-200/50;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+}
+
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(6, 182, 212, 0.2),
+    transparent
+  );
+  animation: cyber-scan 3s ease-in-out infinite;
+}
+
+.light .cyber-card::after {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(59, 130, 246, 0.15),
+    transparent
+  );
+}
+
+@keyframes cyber-scan {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Text styling for better visibility */
+.cyber-glow {
+  animation: cyber-text-pulse 4s ease-in-out infinite;
+}
+
+.dark .cyber-glow {
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.light .cyber-glow {
+  text-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+@keyframes cyber-text-pulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+.cyber-gradient {
+  background: linear-gradient(180deg, #00f7ff 0%, #0066ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .cyber-gradient {
+  background: linear-gradient(180deg, #1e40af 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Enhanced container styling */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sector grid styling */
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+}
+
+.sector-block {
+  position: relative;
+  aspect-ratio: 1;
+  background-color: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.light .sector-block {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.sector-block:hover {
+  background-color: rgba(6, 182, 212, 0.2);
+  transform: translateY(-2px);
+}
+
+.light .sector-block:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.sector-block.selected {
+  background-color: rgba(6, 182, 212, 0.5);
+  border-color: rgba(6, 182, 212, 0.8);
+}
+
+.light .sector-block.selected {
+  background-color: rgba(59, 130, 246, 0.5);
+  border-color: rgba(59, 130, 246, 0.8);
+}
+
+.sector-block.corrupted {
+  background-color: rgba(234, 179, 8, 0.1);
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.sector-block.corrupted.selected {
+  background-color: rgba(234, 179, 8, 0.5);
+  border-color: rgba(234, 179, 8, 0.8);
+}
+
+.font-cyber {
+  font-family: 'Orbitron', sans-serif;
+}
